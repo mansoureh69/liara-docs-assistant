@@ -5,3 +5,5 @@ out/
 !.env.example
 npm-debug.log*
 *.tsbuildinfo
+.cache-liara-docs/
+data/liara-docs.json
