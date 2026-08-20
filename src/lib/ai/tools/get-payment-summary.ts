@@ -1,0 +1,2 @@
+import { tool } from "ai"; import { z } from "zod"; import { paymentSnapshot } from "./payment-tool-helpers";
+export const getPaymentSummary = tool({ description: "Get reliable payment KPIs for a date period from mock payment data.", inputSchema: z.object({ startDate: z.string().date(), endDate: z.string().date() }), execute: async ({ startDate, endDate }) => { const result = await paymentSnapshot(startDate, endDate); return { period: result.currentPeriod, summary: result.summary, comparison: result.comparisons, dataSource: "mock" }; } });

@@ -1,0 +1,2 @@
+import { tool } from "ai"; import { z } from "zod"; import { paymentSnapshot } from "./payment-tool-helpers";
+export const getPaymentFailures = tool({ description: "Get payment failure reasons with counts, affected volume, and share.", inputSchema: z.object({ startDate: z.string().date(), endDate: z.string().date(), limit: z.number().int().min(1).max(20).default(10) }), execute: async ({ startDate, endDate, limit }) => ({ failures: (await paymentSnapshot(startDate, endDate)).failures.slice(0, limit), period: { startDate, endDate }, dataSource: "mock" }) });

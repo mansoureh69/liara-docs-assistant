@@ -1,0 +1,2 @@
+import { tool } from "ai"; import { z } from "zod"; import { paymentSnapshot } from "./payment-tool-helpers";
+export const getPaymentMethodPerformance = tool({ description: "Compare payment methods by volume, count, success rate, failure rate, and average value.", inputSchema: z.object({ startDate: z.string().date(), endDate: z.string().date() }), execute: async ({ startDate, endDate }) => ({ methods: (await paymentSnapshot(startDate, endDate)).methods, period: { startDate, endDate }, dataSource: "mock" }) });

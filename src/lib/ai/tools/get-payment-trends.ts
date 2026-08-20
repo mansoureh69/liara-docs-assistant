@@ -1,0 +1,2 @@
+import { tool } from "ai"; import { z } from "zod"; import { paymentSnapshot } from "./payment-tool-helpers";
+export const getPaymentTrends = tool({ description: "Get calculated daily payment volume, count, success, failure, refund, and success-rate trends.", inputSchema: z.object({ startDate: z.string().date(), endDate: z.string().date() }), execute: async ({ startDate, endDate }) => ({ period: { startDate, endDate }, trends: (await paymentSnapshot(startDate, endDate)).trends, dataSource: "mock" }) });
